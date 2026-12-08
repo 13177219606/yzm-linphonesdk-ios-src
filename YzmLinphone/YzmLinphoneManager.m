@@ -321,8 +321,12 @@ static NSString *YzmStr(const char *cstr) {
     BOOL enable;
     if (value == nil) {
         enable = !linphone_core_mic_enabled(core);
+    } else if ([value isKindOfClass:[NSNumber class]]) {
+        enable = [(NSNumber *)value boolValue];
+    } else if ([value isKindOfClass:[NSString class]]) {
+        enable = [(NSString *)value boolValue];
     } else {
-        enable = [value respondsToSelector:@selector(boolValue)] ? [value boolValue] : NO;
+        enable = NO;
     }
     linphone_core_enable_mic(core, enable ? TRUE : FALSE);
 }

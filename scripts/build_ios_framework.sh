@@ -89,6 +89,7 @@ clang -x objective-c \
     -framework Network \
     -framework CoreTelephony \
     -framework AudioToolbox \
+    -framework SystemConfiguration \
     -framework "$LINPHONE_LINK_NAME" \
     -dynamiclib \
     -undefined dynamic_lookup \

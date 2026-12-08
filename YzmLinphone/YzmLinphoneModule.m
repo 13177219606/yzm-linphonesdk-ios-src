@@ -22,6 +22,7 @@
 - (void)invokeCallback:(UniJSCallback)callback result:(NSDictionary *)result;
 - (void)startKeeplive;
 - (void)stopKeepLive;
+- (void)dispatchEvent:(NSString *)event params:(NSDictionary *)params;
 @end
 
 @implementation YzmLinphoneModule
@@ -74,6 +75,16 @@
 - (void)stopKeepLive {
     [YzmNetworkMonitor stop];
     [[YzmKeepAliveManager sharedInstance] stop];
+}
+
+/**
+ * 全局事件派发（对应 Android mUniSDKInstance.fireGlobalEventCallback）：
+ * JS 层通过 uni.$on 监听 callStateChanged / registrationStateChanged / globalStateChanged
+ */
+- (void)dispatchEvent:(NSString *)event params:(NSDictionary *)params {
+    if (self.uniInstance) {
+        [self.uniInstance fireGlobalEvent:event params:params ?: @{}];
+    }
 }
 
 // ------------------------------------------------------------------

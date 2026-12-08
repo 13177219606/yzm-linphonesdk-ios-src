@@ -40,7 +40,7 @@
 				"AVFoundation.framework",
 				"AudioToolbox.framework",
 				"CoreTelephony.framework",
-				"Network.framework",
+				"SystemConfiguration.framework",
 				"UIKit.framework",
 				"UserNotifications.framework"
 			],
