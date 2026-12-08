@@ -1,0 +1,15 @@
+# 编译产物
+build/
+
+# 大体积二进制（linphone-sdk Apple 包 157M，不入库，
+# GitHub Actions 构建时会通过 URL 现场下载）
+Vendor/linphone-sdk-apple.zip
+Vendor/linphone-sdk-extracted/
+Vendor/headers-ref-*/
+
+# 插件包内的最终产物（云打包前手工放置）
+nativeplugins/yzm-linphonesdk/ios/*.framework/
+
+# 系统文件
+.DS_Store
+Thumbs.db

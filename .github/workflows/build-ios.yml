@@ -1,0 +1,32 @@
+name: Build iOS Framework
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['YzmLinphone/**', 'scripts/**', '.github/workflows/build-ios.yml']
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download linphone-sdk 5.1.73 (Apple, C API)
+        run: |
+          mkdir -p Vendor
+          curl -L --retry 3 -o Vendor/linphone-sdk-apple.zip \
+            "https://download.linphone.org/releases/ios/linphone-sdk-ios-5.1.73.zip"
+
+      - name: Build framework
+        run: bash scripts/build_ios_framework.sh
+
+      - name: Verify framework
+        run: |
+          file build/YzmLinphone.framework/YzmLinphone
+          lipo -info build/YzmLinphone.framework/YzmLinphone
+          otool -L build/YzmLinphone.framework/YzmLinphone | head -20
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YzmLinphone.framework
+          path: build/YzmLinphone.framework

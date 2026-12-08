@@ -1,0 +1,62 @@
+{
+	"name": "yzm-linphonesdk",
+	"id": "yzm-linphonesdk",
+	"version": "1.0.1",
+	"description": "linphone插件",
+	"_dp_type": "nativeplugin",
+	"_dp_nativeplugin": {
+		"android": {
+			"hooksClass": "com.yzm.linphone.YzmAppHooks",
+			"plugins": [
+				{
+					"type": "module",
+					"name": "yzm-linphonesdk",
+					"class": "com.yzm.linphone.YzmLinphoneModule"
+				}
+			],
+			"integrateType": "aar",
+			"dependencies": [],
+			"abis": [
+				"armeabi-v7a",
+				"arm64-v8a",
+				"x86"
+			],
+			"minSdkVersion": 30
+		},
+		"ios": {
+			"hooksClass": "",
+			"plugins": [
+				{
+					"type": "module",
+					"name": "yzm-linphonesdk",
+					"class": "YzmLinphoneModule"
+				}
+			],
+			"integrateType": "framework",
+			"dependencies": [],
+			"frameworks": [
+				"YzmLinphone.framework",
+				"linphone.framework",
+				"AVFoundation.framework",
+				"AudioToolbox.framework",
+				"CoreTelephony.framework",
+				"Network.framework",
+				"UIKit.framework",
+				"UserNotifications.framework"
+			],
+			"embedFrameworks": [
+				"linphone.framework"
+			],
+			"privileges": {
+				"backgroundModes": [
+					"audio",
+					"voip"
+				]
+			},
+			"deploymentTarget": "12.0",
+			"resources": [
+				"ring.caf"
+			]
+		}
+	}
+}
