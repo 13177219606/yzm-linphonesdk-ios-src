@@ -115,6 +115,15 @@ static NSString *YzmStr(const char *cstr) {
         return;
     }
 
+    // User-Agent（与 Android 一致）：软交换要求 REGISTER / MESSAGE 等请求携带「yzmzxzs/<App 版本号>」。
+    // 优先用 JS 传入的 userAgent（完整字符串），否则用 App 的 CFBundleShortVersionString 组装。
+    // linphone 的 User-Agent 头即 name/version 格式（set_user_agent 分开传 name 与 version）。
+    NSString *userAgent = [self stringFromOptions:options key:@"userAgent"];
+    if (userAgent.length == 0) {
+        userAgent = [NSString stringWithFormat:@"yzmzxzs/%@", [self appShortVersion]];
+    }
+    [self applyUserAgent:userAgent];
+
     // 账号认证信息（Core 持有自身引用，此处引用随 Core 生命周期管理）
     LinphoneAuthInfo *authInfo = linphone_factory_create_auth_info(factory,
                                                                    username.UTF8String,
@@ -169,6 +178,24 @@ static NSString *YzmStr(const char *cstr) {
         linphone_account_set_params(account, params);
         linphone_account_params_unref(params);
     }
+}
+
+/** App 展示版本号（CFBundleShortVersionString），读取失败返回空串 */
+- (NSString *)appShortVersion {
+    NSString *version = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
+    return version ?: @"";
+}
+
+/** 拆出 name/version 并设置到 Core，作为所有外发 SIP 请求（REGISTER/MESSAGE/INVITE 等）的 User-Agent 头 */
+- (void)applyUserAgent:(NSString *)userAgent {
+    if (self.core == NULL || userAgent.length == 0) {
+        return;
+    }
+    NSRange index = [userAgent rangeOfString:@"/"];
+    NSString *name = index.location == NSNotFound ? userAgent : [userAgent substringToIndex:index.location];
+    NSString *version = index.location == NSNotFound ? @"" : [userAgent substringFromIndex:index.location + index.length];
+    NSLog(@"[YzmLinphoneModule] SIP User-Agent: %@", userAgent);
+    linphone_core_set_user_agent(self.core, name.UTF8String, version.UTF8String);
 }
 
 /** 删除全部账号与认证信息 */
